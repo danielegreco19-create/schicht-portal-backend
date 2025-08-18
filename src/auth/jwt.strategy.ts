@@ -12,8 +12,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       secretOrKey: process.env.JWT_SECRET || 'dev_secret',
     });
   }
+
   async validate(payload: any) {
     const user = await this.users.findById(payload.sub);
+    // attach minimal user info to request
     return { id: user.id, email: user.email, fullName: user.fullName, roles: user.roles };
   }
 }

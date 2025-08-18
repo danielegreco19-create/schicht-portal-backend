@@ -5,14 +5,18 @@ import { ROLES_KEY } from '../decorators/roles.decorator';
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
+
   canActivate(context: ExecutionContext): boolean {
     const requiredRoles = this.reflector.getAllAndOverride<string[]>(ROLES_KEY, [
-      context.getHandler(), context.getClass(),
+      context.getHandler(),
+      context.getClass(),
     ]);
-    if (!requiredRoles || requiredRoles.length===0) return true;
+    if (!requiredRoles || requiredRoles.length === 0) {
+      return true;
+    }
     const { user } = context.switchToHttp().getRequest();
     if (!user) throw new ForbiddenException('Nicht angemeldet.');
-    const has = (user.roles||[]).some((r:any)=>requiredRoles.includes(r.name));
+    const has = (user.roles || []).some((r: any) => requiredRoles.includes(r.name));
     if (!has) throw new ForbiddenException('Unzureichende Rolle.');
     return true;
   }

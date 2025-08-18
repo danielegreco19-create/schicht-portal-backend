@@ -9,6 +9,15 @@ import { Roles } from '../common/decorators/roles.decorator';
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class ShiftTypesController {
   constructor(private svc: ShiftTypesService) {}
-  @Get() async list(){ return this.svc.list(); }
-  @Post() @Roles('admin','manager') async create(@Body() dto: CreateShiftTypeDto){ return this.svc.create(dto); }
+
+  @Get()
+  async list() {
+    return this.svc.list();
+  }
+
+  @Post()
+  @Roles('admin','manager')
+  async create(@Body() dto: CreateShiftTypeDto) {
+    return this.svc.create(dto);
+  }
 }

@@ -7,6 +7,13 @@ import { CreateShiftTypeDto } from './dto/create-shift-type.dto';
 @Injectable()
 export class ShiftTypesService {
   constructor(@InjectRepository(ShiftType) private repo: Repository<ShiftType>) {}
-  async create(dto: CreateShiftTypeDto){ return this.repo.save(this.repo.create(dto)); }
-  async list(){ return this.repo.find({ order: { code: 'ASC' } }); }
+
+  async create(dto: CreateShiftTypeDto) {
+    const st = this.repo.create(dto);
+    return this.repo.save(st);
+  }
+
+  async list() {
+    return this.repo.find({ order: { code: 'ASC' } });
+  }
 }

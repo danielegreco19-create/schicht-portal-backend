@@ -19,8 +19,9 @@ export class AuthService {
   async login(email: string, password: string) {
     const user = await this.validateUser(email, password);
     const payload = { sub: user.id, roles: user.roles.map(r => r.name) };
+    const token = await this.jwt.signAsync(payload);
     return {
-      access_token: await this.jwt.signAsync(payload),
+      access_token: token,
       user: { id: user.id, email: user.email, fullName: user.fullName, roles: user.roles },
     };
   }

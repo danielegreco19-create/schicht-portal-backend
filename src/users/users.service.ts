@@ -8,7 +8,7 @@ import * as bcrypt from 'bcrypt';
 @Injectable()
 export class UsersService {
   constructor(
-    @InjectRepository(User) public users: Repository<User>,
+    @InjectRepository(User) private users: Repository<User>,
     @InjectRepository(Role) private roles: Repository<Role>,
   ) {}
 
@@ -16,9 +16,11 @@ export class UsersService {
     const u = await this.users.findOne({ where: { id } });
     if (!u) throw new NotFoundException('Benutzer nicht gefunden');
     return u;
+    }
+
+  async findByEmail(email: string) {
+    return this.users.findOne({ where: { email } });
   }
-  async findByEmail(email: string) { return this.users.findOne({ where: { email } }); }
-  async listAll(): Promise<User[]> { return this.users.find(); }
 
   async create(email: string, password: string, fullName: string, roleNames: string[]) {
     const hash = await bcrypt.hash(password, 10);
@@ -29,5 +31,9 @@ export class UsersService {
     }
     const user = this.users.create({ email, passwordHash: hash, fullName, roles: roleEntities });
     return this.users.save(user);
+  }
+
+  async listAll(): Promise<User[]> {
+    return this.users.find();
   }
 }

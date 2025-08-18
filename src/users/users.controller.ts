@@ -9,6 +9,16 @@ import { RolesGuard } from '../common/guards/roles.guard';
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class UsersController {
   constructor(private users: UsersService) {}
-  @Get() @Roles('admin') async list(){ return this.users.listAll(); }
-  @Post() @Roles('admin') async create(@Body() dto: CreateUserDto){ return this.users.create(dto.email,dto.password,dto.fullName,dto.roles||['employee']); }
+
+  @Get()
+  @Roles('admin')
+  async list() {
+    return this.users.listAll();
+  }
+
+  @Post()
+  @Roles('admin')
+  async create(@Body() dto: CreateUserDto) {
+    return this.users.create(dto.email, dto.password, dto.fullName, dto.roles || ['employee']);
+  }
 }

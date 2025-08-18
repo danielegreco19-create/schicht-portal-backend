@@ -6,6 +6,15 @@ import { LoginDto } from '../users/dto/login.dto';
 @Controller('auth')
 export class AuthController {
   constructor(private auth: AuthService) {}
-  @Post('login') async login(@Body() dto: LoginDto){ return this.auth.login(dto.email, dto.password); }
-  @UseGuards(JwtAuthGuard) @Get('me') async me(@Request() req:any){ return req.user; }
+
+  @Post('login')
+  async login(@Body() dto: LoginDto) {
+    return this.auth.login(dto.email, dto.password);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get('me')
+  async me(@Request() req: any) {
+    return req.user;
+  }
 }

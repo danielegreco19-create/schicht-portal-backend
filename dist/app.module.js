@@ -9,37 +9,28 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
-const config_1 = require("@nestjs/config");
-const auth_module_1 = require("./auth/auth.module");
-const users_module_1 = require("./users/users.module");
 const user_entity_1 = require("./users/entities/user.entity");
-const role_entity_1 = require("./users/entities/role.entity");
-const shift_types_module_1 = require("./shift-types/shift-types.module");
+const users_module_1 = require("./users/users.module");
 const shift_type_entity_1 = require("./shift-types/entities/shift-type.entity");
-const shifts_module_1 = require("./shifts/shifts.module");
+const shift_types_module_1 = require("./shift-types/shift-types.module");
 const shift_entity_1 = require("./shifts/entities/shift.entity");
 const assignment_entity_1 = require("./shifts/entities/assignment.entity");
+const shifts_module_1 = require("./shifts/shifts.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
         imports: [
-            config_1.ConfigModule.forRoot({ isGlobal: true }),
-            typeorm_1.TypeOrmModule.forRootAsync({
-                useFactory: () => ({
-                    type: 'postgres',
-                    host: process.env.DB_HOST || 'localhost',
-                    port: parseInt(process.env.DB_PORT || '5432', 10),
-                    username: process.env.DB_USER || 'postgres',
-                    password: process.env.DB_PASS || 'postgres',
-                    database: process.env.DB_NAME || 'schicht_portal',
-                    entities: [user_entity_1.User, role_entity_1.Role, shift_type_entity_1.ShiftType, shift_entity_1.Shift, assignment_entity_1.Assignment],
-                    synchronize: true,
-                    logging: false,
-                }),
+            typeorm_1.TypeOrmModule.forRoot({
+                type: 'postgres',
+                url: process.env.DATABASE_URL,
+                entities: [user_entity_1.User, shift_type_entity_1.ShiftType, shift_entity_1.Shift, assignment_entity_1.Assignment],
+                synchronize: true,
+                ssl: process.env.DATABASE_URL?.includes('render.com')
+                    ? { rejectUnauthorized: false }
+                    : undefined,
             }),
-            auth_module_1.AuthModule,
             users_module_1.UsersModule,
             shift_types_module_1.ShiftTypesModule,
             shifts_module_1.ShiftsModule,
